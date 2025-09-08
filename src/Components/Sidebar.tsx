@@ -1,6 +1,19 @@
 // components/Sidebar.jsx
 import React, { useState } from 'react';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronDown,
+   ChevronRight,
+  Home, User,
+  FileText,
+  Baby,
+  MessageSquare,
+  Users,
+  Activity,
+  BookOpen,
+  Heart,
+  Smile,
+  CalendarCheck,
+  LayoutList
+ } from 'lucide-react';
 import {Link} from 'react-router-dom'
 
 const Sidebar = ({
@@ -12,19 +25,20 @@ const Sidebar = ({
   setExpandedMenu,
 }) => {
   const menuItems = [
-    <Link to ='/family'>Family Identification</Link>,
-    <Link to ='/record'>Pregnancy Record</Link>,
-    'Health Messages for Delivery',
-    'Delivery Records',
-    'Pregnancy Record',
-    'Postnatal Records for Mothers',
-    'Child Identification',
-    'Postnatal Record for Child',
-    'Health Messages for Mothers After Delivery',
-    'Health Messages on Family Planning',
-    'Health Messages for Newborn Baby (Less Than 1 Month)',
-    'Health Messages for Child (Age 1 Month Up to 5 Years)',
-    'Record of Child Growth and Development'
+    // <Link to ='/family'>Family Identification</Link>,
+    { label: 'Family Identification', icon: Users, link: '/family'},
+    { label: 'Pregnancy Record', icon: FileText,  link: '/record'},   
+    { label: 'Health Messages During Pregnancy', icon: MessageSquare, link: '/pregnancy' },
+    { label: 'Health Messages for Delivery', icon: MessageSquare },
+    { label: 'Delivery Records', icon: BookOpen },
+    { label: 'Postnatal Records for Mothers', icon: FileText },
+    { label: 'Child Identification', icon: Baby },
+    { label: 'Postnatal Record for Child', icon: FileText },
+    { label: 'Health Messages for Mothers After Delivery', icon: MessageSquare },
+    { label: 'Health Messages on Family Planning', icon: Heart },
+    { label: 'Health Messages for Newborn Baby (Less Than 1 Month)', icon: Smile },
+    { label: 'Health Messages for Child (Age 1 Month Up to 5 Years)', icon: Smile },
+    { label: 'Record of Child Growth and Development', icon: LayoutList },
   ];
 
   const growthDropdownItems = [
@@ -34,9 +48,9 @@ const Sidebar = ({
   ];
 
   const handleMenuClick = (item) => {
-    setActiveTab(item);
-    if (item === 'Record of Child Growth and Development') {
-      setExpandedMenu(expandedMenu === item ? '' : item);
+    setActiveTab(item.label);
+    if (item.label === 'Record of Child Growth and Development') {
+      setExpandedMenu(expandedMenu === item.label ? '' : item.label);
     } else {
       setExpandedMenu('');
     }
@@ -48,23 +62,33 @@ const Sidebar = ({
         <h2 className="text-lg font-semibold text-slate-800 mb-4"></h2>
         <nav className="space-y-1">
           {menuItems.map((item) => (
-            <div key={item}> 
+            
+            <div key={item.label}> 
               <div
                 onClick={() => handleMenuClick(item)}
                 className={`flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors ${
-                  activeTab === item
+                  activeTab === item.label
                     ? 'bg-blue-50 text-blue-700'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-slate-800'
                 }`}
               >
-                <span className="truncate">{item}</span>
-                {item === 'Record of Child Growth and Development' && (
+                {/* icon + label. React.createElement: to render the correct icon dynamically*/} 
+                      <div className="flex items-center gap-2">
+                  {React.createElement(item.icon, { size: 18 })}
+                  <span className="truncate">{item.label}</span>
+                </div>
+
+                    {/* Chevron for dropdown */}
+                {/* <span className="truncate">{item.label}</span> */}
+                {item.label === 'Record of Child Growth and Development' && (
                   <div className="ml-2 flex-shrink-0">
                     {expandedMenu === item ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                   </div>
                 )}
               </div>
-              {item === 'Record of Child Growth and Development' && expandedMenu === item && (
+
+              {/* Dropdown items */}
+              {item.label === 'Record of Child Growth and Development' && expandedMenu === item.label && (
                 <div className="ml-4 mt-1 space-y-1">
                   {growthDropdownItems.map((dropdownItem) => (
                     <div

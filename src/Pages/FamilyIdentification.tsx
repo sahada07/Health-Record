@@ -32,6 +32,7 @@ const MARITAL_STATUSES = ['Single', 'Married', 'Divorced', 'Widowed', 'Other'];
 const MENU_ITEMS = [
   'Family Identification',
    <Link to ='/record'>Pregnancy Record</Link>,
+  'Health Messages During Pregnancy',
   'Health Messages for Delivery',
   'Delivery Records',
   'Pregnancy Record',
@@ -147,6 +148,7 @@ const Sidebar = ({ activeTab, setActiveTab, activeDropdown, setActiveDropdown, e
       setExpandedMenu('');
     }
   };
+
 
   return (
     <div className="fixed left-0 top-16 bottom-0 w-80 bg-white/90 backdrop-blur-sm border-r border-slate-200/50 overflow-y-auto z-40 shadow-lg">

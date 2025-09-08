@@ -106,7 +106,7 @@ const Pregnancy_record = () => {
   };
 
   return (
-    <div className='min-h-screen w-full bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50'> 
+    <div className='indigo-50 to-purple-50'> 
 
       {/* Header */}
       <div className='ml-80 pt-16 p-6'>
@@ -535,15 +535,33 @@ const Pregnancy_record = () => {
 
           {/* Footer */}
           <div className="bg-gray-50 px-6 py-4 border-t">
-            <div className="flex justify-between items-center">
-              <p className="text-sm text-gray-600">
-                Total records: {pregnancies.length}
-              </p>
-              <div className="text-sm text-gray-500">
-                Last updated: {new Date().toLocaleDateString()}
-              </div>
-            </div>
-          </div>
+  <div className="flex justify-between items-center mb-2">
+    <p className="text-sm text-gray-600">
+      Total records: {pregnancies.length}
+    </p>
+    <div className="text-sm text-gray-500">
+      Last updated: {new Date().toLocaleDateString()}
+    </div>
+  </div>
+  <div className="text-xs text-gray-500 mt-2">
+    <p>
+      <strong>HC:</strong> Health Centre / <strong>MH:</strong> Maternity Home / <strong>SVD:</strong> Spontaneous Vaginal Delivery / <strong>AVD:</strong> Assisted Vaginal Delivery / <strong>CS:</strong> Cesarean Section
+    </p>
+    <p className="mt-2">
+      <strong>Major Risk Factor</strong>: Circle below with red pen
+    </p>
+    <ul className="list-disc list-inside mt-2">
+      <li>Previous CS</li>
+      <li>Grand multiparity</li>
+      <li>Previous Post-Partum Hemorrhage</li>
+      <li>Previous Induced Hypertension</li>
+      <li>Myomectomy</li>
+      <li>Sickle cell disease (SS, SC, CC)</li>
+      <li>Other (specify): ................................</li>
+      
+    </ul>
+  </div>
+</div>
         </div>
       </div>
     </div>
